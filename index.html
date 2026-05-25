@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Negde</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111827;
+      background-color: #06233f;
+      background-image:
+        linear-gradient(30deg, transparent 25%, rgba(65, 126, 229, 0.42) 25% 50%, transparent 50%),
+        linear-gradient(145deg, transparent 18%, rgba(9, 77, 135, 0.72) 18% 42%, transparent 42%),
+        linear-gradient(215deg, transparent 22%, rgba(29, 72, 154, 0.82) 22% 48%, transparent 48%),
+        linear-gradient(330deg, rgba(1, 19, 35, 0.86) 0 20%, transparent 20%),
+        linear-gradient(135deg, #07182a, #123f83 48%, #061a31);
+      background-size: cover;
+      background-position: center;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    body.home-open {
+      display: block;
+      padding: 0;
+      color: #f8fafc;
+      background: #353535;
+      background-image: none;
+    }
+
+    .login-card {
+      width: min(356px, 100%);
+      min-height: 388px;
+      padding: 54px 28px 34px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.26);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 12px 0 28px;
+      color: #9ca3af;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .field {
+      width: 100%;
+      height: 44px;
+      margin-bottom: 14px;
+      padding: 0 16px;
+      border: 2px solid #eeeeee;
+      border-radius: 18px;
+      color: #111827;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .field::placeholder {
+      color: #8b8f98;
+    }
+
+    .field:focus {
+      border-color: #2d7be8;
+      box-shadow: 0 0 0 4px rgba(45, 123, 232, 0.14);
+    }
+
+    .mail-row {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      margin-bottom: 14px;
+      border: 2px solid #eeeeee;
+      border-radius: 18px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mail-row:focus-within {
+      border-color: #2d7be8;
+      box-shadow: 0 0 0 4px rgba(45, 123, 232, 0.14);
+    }
+
+    .mail-row input {
+      min-width: 0;
+      flex: 1;
+      height: 100%;
+      padding: 0 6px 0 16px;
+      border: 0;
+      color: #111827;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .mail-row span {
+      flex: 0 0 auto;
+      padding-right: 14px;
+      color: #2f6fb5;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 2px 0 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .links a {
+      color: #2f6fb5;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    .login-button {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 16px;
+      background: #2f80ed;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      box-shadow: 0 6px 14px rgba(47, 128, 237, 0.28);
+      transition: transform 140ms ease, background 140ms ease;
+    }
+
+    .login-button:hover {
+      background: #2473dc;
+      transform: translateY(-1px);
+    }
+
+    .login-button:active {
+      transform: translateY(0);
+    }
+
+    .form-screen {
+      display: none;
+    }
+
+    .form-screen.active {
+      display: block;
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 12px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .message.success {
+      color: #12805c;
+    }
+
+    .message.error {
+      color: #d12f2f;
+    }
+
+    .secondary-button {
+      width: 100%;
+      height: 42px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 14px;
+      background: #eef4ff;
+      color: #2368c4;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .browser-home {
+      display: none;
+      min-height: 100vh;
+      background: #353535;
+      color: #f8fafc;
+    }
+
+    .browser-home.active {
+      display: block;
+    }
+
+    .browser-top {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px 0;
+      background: #202124;
+    }
+
+    .tab {
+      width: 320px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      border-radius: 12px 12px 0 0;
+      background: #353535;
+      color: #f1f3f4;
+      font-size: 14px;
+    }
+
+    .plus {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #f1f3f4;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .window-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 18px;
+      color: #f1f3f4;
+      font-size: 15px;
+    }
+
+    .browser-toolbar {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 16px;
+      background: #353535;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-icon {
+      color: #aeb4bb;
+      font-size: 24px;
+    }
+
+    .address-bar {
+      flex: 1;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      border: 2px solid #9ec1ff;
+      border-radius: 22px;
+      background: #303134;
+      color: #e8eaed;
+      box-shadow: 0 0 0 1px rgba(138, 180, 248, 0.16);
+    }
+
+    .address-bar input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: #e8eaed;
+      font-size: 16px;
+    }
+
+    .address-bar input::placeholder {
+      color: #c9d3e1;
+    }
+
+    .profile-dot {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #0b74de;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .bookmarks {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 0 18px;
+      background: #353535;
+      color: #dfe3ea;
+      font-size: 14px;
+    }
+
+    .home-links {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 22px;
+      padding: 28px 28px 0;
+      font-size: 15px;
+    }
+
+    .grid-icon {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .grid-icon span {
+      border-radius: 50%;
+      background: #f8fafc;
+    }
+
+    .home-center {
+      display: grid;
+      justify-items: center;
+      padding-top: 105px;
+    }
+
+    .brand {
+      margin: 0 0 44px;
+      color: #f8fafc;
+      font-size: 92px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .search-box {
+      width: min(930px, calc(100vw - 40px));
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 22px;
+      border-radius: 31px;
+      background: #fff;
+      color: #4b5563;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      color: #374151;
+      font-size: 18px;
+    }
+
+    .search-box input::placeholder {
+      color: #68707d;
+    }
+
+    .shortcuts {
+      display: flex;
+      gap: 48px;
+      margin-top: 42px;
+    }
+
+    .shortcut {
+      width: 92px;
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      color: #fff;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .shortcut-icon {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #44484c;
+      color: #fff;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .customize {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      height: 42px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 21px;
+      background: #0b74de;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .nmail-app {
+      display: none;
+      min-height: 100vh;
+      background: #f6f8fc;
+      color: #202124;
+    }
+
+    .nmail-app.active {
+      display: block;
+    }
+
+    .nmail-header {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 28px;
+      background: #f6f8fc;
+    }
+
+    .nmail-logo {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .nmail-search {
+      width: min(900px, 55vw);
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+      border-radius: 24px;
+      background: #eaf1fb;
+      color: #5f6368;
+    }
+
+    .nmail-search input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+    }
+
+    .nmail-layout {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+
+    .nmail-sidebar {
+      display: grid;
+      align-content: start;
+      justify-items: center;
+      gap: 20px;
+      padding-top: 12px;
+      color: #5f6368;
+      font-size: 24px;
+    }
+
+    .compose {
+      width: 70px;
+      height: 58px;
+      border: 0;
+      border-radius: 16px;
+      background: #c2e7ff;
+      color: #111827;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .mail-panel {
+      margin-right: 18px;
+      border-radius: 18px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .mail-toolbar {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      border-bottom: 1px solid #edf0f4;
+      color: #5f6368;
+      font-size: 14px;
+    }
+
+    .mail-row-item {
+      min-height: 50px;
+      display: grid;
+      grid-template-columns: 34px 220px 1fr 90px;
+      align-items: center;
+      gap: 12px;
+      padding: 0 22px;
+      border-bottom: 1px solid #edf0f4;
+      background: #f2f6fc;
+      font-size: 15px;
+    }
+
+    .mail-row-item.unread {
+      background: #fff;
+      font-weight: 800;
+    }
+
+    .mail-subject {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mail-date {
+      color: #4b5563;
+      text-align: right;
+      font-size: 13px;
+    }
+
+    .nmail-empty {
+      padding: 36px;
+      color: #6b7280;
+      font-weight: 700;
+    }
+
+    .nmail-back {
+      margin-left: auto;
+      border: 0;
+      border-radius: 18px;
+      padding: 9px 16px;
+      background: #1a73e8;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 44px 22px 28px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .brand {
+        font-size: 58px;
+      }
+
+      .browser-top,
+      .bookmarks {
+        display: none;
+      }
+
+      .shortcuts {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nmail-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .nmail-sidebar {
+        display: none;
+      }
+
+      .mail-row-item {
+        grid-template-columns: 26px 120px 1fr;
+      }
+
+      .mail-date {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card" id="authCard" aria-label="Login form">
+    <section class="form-screen active" id="loginScreen">
+      <h1>Login</h1>
+      <p class="subtitle">Enter your credentials</p>
+
+      <form id="loginForm" action="#">
+        <div class="mail-row">
+          <input type="text" name="mailName" placeholder="Email" autocomplete="email" required>
+          <span>@nmail.com</span>
+        </div>
+        <input class="field" type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+
+        <div class="links">
+          <a href="#" id="showForgot">Forget your password?</a>
+          <a href="#" id="showRegister">Register</a>
+        </div>
+
+        <button class="login-button" type="submit">LOGIN</button>
+        <p class="message" id="loginMessage"></p>
+      </form>
+    </section>
+
+    <section class="form-screen" id="registerScreen">
+      <h1>Register</h1>
+      <p class="subtitle">Create your nmail account</p>
+
+      <form id="registerForm" action="#">
+        <input class="field" type="text" name="newName" placeholder="Ad" autocomplete="name" pattern="[A-Za-z0-9._-]+" required>
+        <div class="mail-row">
+          <input type="text" name="mailName" placeholder="Email" autocomplete="email" required>
+          <span>@nmail.com</span>
+        </div>
+        <input class="field" type="password" name="newPassword" placeholder="Password" autocomplete="new-password" required>
+        <input class="field" type="password" name="repeatPassword" placeholder="Repeat password" autocomplete="new-password" required>
+
+        <div class="links">
+          <a href="#" id="showLogin">Back to login</a>
+        </div>
+
+        <button class="login-button" type="submit">REGISTER</button>
+        <p class="message" id="registerMessage"></p>
+      </form>
+    </section>
+
+    <section class="form-screen" id="forgotScreen">
+      <h1>Forgot</h1>
+      <p class="subtitle">Kod nmail hesabina gelecek</p>
+
+      <form id="forgotForm" action="#">
+        <div class="mail-row">
+          <input type="text" name="mailName" placeholder="Email" autocomplete="email" required>
+          <span>@nmail.com</span>
+        </div>
+
+        <div class="links">
+          <a href="#" id="forgotBackLogin">Back to login</a>
+        </div>
+
+        <button class="login-button" type="submit">SEND CODE</button>
+        <p class="message" id="forgotMessage"></p>
+      </form>
+    </section>
+
+    <section class="form-screen" id="codeScreen">
+      <h1>Code</h1>
+      <p class="subtitle">Nmail-e gelen kodu yaz</p>
+
+      <form id="codeForm" action="#">
+        <input class="field" type="text" name="code" placeholder="6 digit code" inputmode="numeric" maxlength="6" required>
+        <button class="login-button" type="submit">VERIFY</button>
+        <button class="secondary-button" id="openNmailFromCode" type="button">OPEN NMAIL</button>
+        <p class="message" id="codeMessage"></p>
+      </form>
+    </section>
+
+    <section class="form-screen" id="resetScreen">
+      <h1>New Password</h1>
+      <p class="subtitle">Yeni sifreni daxil et</p>
+
+      <form id="resetForm" action="#">
+        <input class="field" type="password" name="newPassword" placeholder="New password" autocomplete="new-password" required>
+        <input class="field" type="password" name="repeatPassword" placeholder="Repeat password" autocomplete="new-password" required>
+        <button class="login-button" type="submit">SAVE</button>
+        <p class="message" id="resetMessage"></p>
+      </form>
+    </section>
+  </main>
+
+  <main class="browser-home" id="browserHome" aria-label="Negde browser home">
+    <div class="browser-top">
+      <div class="tab">
+        <span>N</span>
+        <span>New Tab</span>
+        <span style="margin-left:auto;">x</span>
+      </div>
+      <button class="plus" id="newTabButton" type="button">+</button>
+      <div class="window-actions">
+        <span>-</span>
+        <span>□</span>
+        <span>x</span>
+      </div>
+    </div>
+
+    <div class="browser-toolbar">
+      <span class="nav-icon">‹</span>
+      <span class="nav-icon">›</span>
+      <span class="nav-icon">↻</span>
+      <div class="address-bar">
+        <strong>N</strong>
+        <input type="text" id="addressInput" placeholder="Search Negde or type a URL">
+      </div>
+      <div class="profile-dot" id="profileInitial">N</div>
+      <span class="nav-icon">⋮</span>
+    </div>
+
+    <div class="bookmarks">
+      <span>▦</span>
+      <span>Negde Translate</span>
+      <span>Negde Docs</span>
+      <span style="margin-left:auto;">All Bookmarks</span>
+    </div>
+
+    <div class="home-links">
+      <button id="openNmailTop" type="button" style="border:0;background:transparent;color:#fff;font:inherit;cursor:pointer;">Nmail</button>
+      <span>Images</span>
+      <span class="grid-icon"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+      <div class="profile-dot" id="profileInitialTop">N</div>
+    </div>
+
+    <section class="home-center">
+      <h1 class="brand">Negde</h1>
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="text" id="homeSearchInput" placeholder="Search Negde or type a URL">
+        <span>🎙</span>
+        <span>◎</span>
+      </div>
+
+      <div class="shortcuts">
+        <div class="shortcut">
+          <div class="shortcut-icon">N</div>
+          <span>account</span>
+        </div>
+        <div class="shortcut">
+          <div class="shortcut-icon">▶</div>
+          <span>youtube</span>
+        </div>
+        <div class="shortcut">
+          <div class="shortcut-icon">@</div>
+          <button id="openNmailShortcut" type="button" style="border:0;background:transparent;color:#fff;font:inherit;cursor:pointer;">nmail</button>
+        </div>
+        <div class="shortcut">
+          <div class="shortcut-icon">+</div>
+          <span>Add shortcut</span>
+        </div>
+      </div>
+    </section>
+
+    <button class="customize" type="button">Customize Negde</button>
+  </main>
+
+  <main class="nmail-app" id="nmailApp" aria-label="Nmail inbox">
+    <header class="nmail-header">
+      <span style="font-size:28px;">☰</span>
+      <div class="nmail-logo">Nmail</div>
+      <div class="nmail-search">
+        <span>⌕</span>
+        <input type="text" placeholder="Search mail">
+      </div>
+      <button class="nmail-back" id="backToNegde" type="button">Back to Negde</button>
+    </header>
+
+    <div class="nmail-layout">
+      <aside class="nmail-sidebar">
+        <button class="compose" type="button">✎</button>
+        <span>▣</span>
+        <span>☆</span>
+        <span>◷</span>
+      </aside>
+
+      <section class="mail-panel">
+        <div class="mail-toolbar">
+          <span>☐  ↻  ⋮</span>
+          <span id="mailCount">0-0 of 0</span>
+        </div>
+        <div id="mailList"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const loginScreen = document.getElementById("loginScreen");
+    const registerScreen = document.getElementById("registerScreen");
+    const forgotScreen = document.getElementById("forgotScreen");
+    const codeScreen = document.getElementById("codeScreen");
+    const resetScreen = document.getElementById("resetScreen");
+    const authCard = document.getElementById("authCard");
+    const browserHome = document.getElementById("browserHome");
+    const nmailApp = document.getElementById("nmailApp");
+    const mailList = document.getElementById("mailList");
+    const mailCount = document.getElementById("mailCount");
+    const profileInitial = document.getElementById("profileInitial");
+    const profileInitialTop = document.getElementById("profileInitialTop");
+    const showRegister = document.getElementById("showRegister");
+    const showLogin = document.getElementById("showLogin");
+    const showForgot = document.getElementById("showForgot");
+    const forgotBackLogin = document.getElementById("forgotBackLogin");
+    const openNmailFromCode = document.getElementById("openNmailFromCode");
+    const openNmailTop = document.getElementById("openNmailTop");
+    const openNmailShortcut = document.getElementById("openNmailShortcut");
+    const backToNegde = document.getElementById("backToNegde");
+    const newTabButton = document.getElementById("newTabButton");
+    const addressInput = document.getElementById("addressInput");
+    const homeSearchInput = document.getElementById("homeSearchInput");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const forgotForm = document.getElementById("forgotForm");
+    const codeForm = document.getElementById("codeForm");
+    const resetForm = document.getElementById("resetForm");
+    const loginMessage = document.getElementById("loginMessage");
+    const registerMessage = document.getElementById("registerMessage");
+    const forgotMessage = document.getElementById("forgotMessage");
+    const codeMessage = document.getElementById("codeMessage");
+    const resetMessage = document.getElementById("resetMessage");
+    const usersKey = "nmailUsers";
+    const inboxKey = "nmailInbox";
+    let currentUser = null;
+    let pendingReset = null;
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(usersKey) || "{}");
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(usersKey, JSON.stringify(users));
+    }
+
+    function getInbox() {
+      return JSON.parse(localStorage.getItem(inboxKey) || "{}");
+    }
+
+    function saveInbox(inbox) {
+      localStorage.setItem(inboxKey, JSON.stringify(inbox));
+    }
+
+    function cleanName(value) {
+      return value.trim().toLowerCase();
+    }
+
+    function makeEmail(value) {
+      const cleanValue = value.trim().toLowerCase();
+      if (cleanValue.endsWith("@nmail.com")) {
+        return cleanValue;
+      }
+
+      return cleanValue + "@nmail.com";
+    }
+
+    function findUser(users, name, email, password) {
+      const userKey = name + "|" + email;
+      const directUser = users[userKey];
+
+      if (directUser && directUser.password === password) {
+        return directUser;
+      }
+
+      if (users[name] && users[name].password === password) {
+        return {
+          name,
+          email: users[name].email || email,
+          password
+        };
+      }
+
+      if (users[email] && users[email].password === password) {
+        return {
+          name,
+          email,
+          password
+        };
+      }
+
+      return Object.values(users).find((user) => {
+        const samePassword = user.password === password;
+        const sameName = user.name === name;
+        const sameEmail = user.email === email;
+        const oldEmailLogin = email === name + "@nmail.com" && user.email === name;
+
+        return samePassword && (sameName || sameEmail || oldEmailLogin);
+      });
+    }
+
+    function findUserForLogin(users, email, password) {
+      if (users[email] && users[email].password === password) {
+        return {
+          name: users[email].name || email.split("@")[0],
+          email,
+          password
+        };
+      }
+
+      const keyMatch = Object.keys(users).find((key) => {
+        const user = users[key];
+        return key.includes(email) && user.password === password;
+      });
+
+      if (keyMatch) {
+        const user = users[keyMatch];
+        return {
+          name: user.name || keyMatch.split("|")[0] || email.split("@")[0],
+          email: user.email || email,
+          password
+        };
+      }
+
+      return Object.values(users).find((user) => {
+        return user.password === password && user.email === email;
+      });
+    }
+
+    function findAccount(users, name, email) {
+      const userKey = name + "|" + email;
+
+      if (users[userKey]) {
+        return { key: userKey, user: users[userKey] };
+      }
+
+      const foundKey = Object.keys(users).find((key) => {
+        const user = users[key];
+        return user.name === name && user.email === email;
+      });
+
+      if (!foundKey) {
+        return null;
+      }
+
+      return { key: foundKey, user: users[foundKey] };
+    }
+
+    function findAccountByEmail(users, email) {
+      if (users[email]) {
+        return {
+          key: email,
+          user: {
+            name: users[email].name || email.split("@")[0],
+            email,
+            password: users[email].password
+          }
+        };
+      }
+
+      const foundKey = Object.keys(users).find((key) => {
+        return users[key].email === email || key.includes(email);
+      });
+
+      if (!foundKey) {
+        return null;
+      }
+
+      const user = users[foundKey];
+      return {
+        key: foundKey,
+        user: {
+          name: user.name || email.split("@")[0],
+          email: user.email || email,
+          password: user.password
+        }
+      };
+    }
+
+    function sendMail(email, subject, text) {
+      const inbox = getInbox();
+      const list = inbox[email] || [];
+      list.unshift({
+        from: "Nmail Accounts",
+        subject,
+        text,
+        date: "Today",
+        unread: true
+      });
+      inbox[email] = list;
+      saveInbox(inbox);
+    }
+
+    function renderInbox(email) {
+      const inbox = getInbox();
+      const list = inbox[email] || [];
+      mailCount.textContent = list.length ? "1-" + list.length + " of " + list.length : "0-0 of 0";
+
+      if (!list.length) {
+        mailList.innerHTML = '<div class="nmail-empty">Inbox bosdur.</div>';
+        return;
+      }
+
+      mailList.innerHTML = list.map((mail) => {
+        const className = mail.unread ? "mail-row-item unread" : "mail-row-item";
+        return '<div class="' + className + '">' +
+          '<span>☐</span>' +
+          '<span>' + mail.from + '</span>' +
+          '<span class="mail-subject">' + mail.subject + ' - ' + mail.text + '</span>' +
+          '<span class="mail-date">' + mail.date + '</span>' +
+        '</div>';
+      }).join("");
+    }
+
+    function openNmail(email) {
+      authCard.style.display = "none";
+      browserHome.classList.remove("active");
+      nmailApp.classList.add("active");
+      document.body.classList.add("home-open");
+      renderInbox(email);
+    }
+
+    function handleNegdeSearch(input) {
+      const value = input.value.trim().toLowerCase();
+
+      if (value === "nmail" || value === "mail" || value === "nmail.com") {
+        input.value = "";
+        openNmail((currentUser && currentUser.email) || makeEmail("guest"));
+        return;
+      }
+
+      if (value) {
+        const originalValue = input.value.trim();
+        const looksLikeSite = originalValue.includes(".") && !originalValue.includes(" ");
+        const target = looksLikeSite
+          ? (originalValue.startsWith("http") ? originalValue : "https://" + originalValue)
+          : "https://www.google.com/search?q=" + encodeURIComponent(originalValue);
+
+        window.location.href = target;
+      }
+    }
+
+    function openNewTab() {
+      nmailApp.classList.remove("active");
+      browserHome.classList.add("active");
+      document.body.classList.add("home-open");
+      addressInput.value = "";
+      homeSearchInput.value = "";
+      addressInput.focus();
+    }
+
+    function openAuth(screen) {
+      nmailApp.classList.remove("active");
+      browserHome.classList.remove("active");
+      authCard.style.display = "block";
+      document.body.classList.remove("home-open");
+      showAuthScreen(screen);
+    }
+
+    function showMessage(element, text, type) {
+      element.textContent = text;
+      element.className = "message " + type;
+    }
+
+    function showAuthScreen(screen) {
+      [loginScreen, registerScreen, forgotScreen, codeScreen, resetScreen].forEach((item) => {
+        item.classList.remove("active");
+      });
+      screen.classList.add("active");
+    }
+
+    function openLogin() {
+      showAuthScreen(loginScreen);
+    }
+
+    function openRegister() {
+      showAuthScreen(registerScreen);
+    }
+
+    function openHome(user) {
+      currentUser = user;
+      authCard.style.display = "none";
+      browserHome.classList.add("active");
+      nmailApp.classList.remove("active");
+      document.body.classList.add("home-open");
+      const firstLetter = (user.name || "N").charAt(0).toUpperCase();
+      profileInitial.textContent = firstLetter;
+      profileInitialTop.textContent = firstLetter;
+    }
+
+    showRegister.addEventListener("click", (event) => {
+      event.preventDefault();
+      openRegister();
+    });
+
+    showLogin.addEventListener("click", (event) => {
+      event.preventDefault();
+      openLogin();
+    });
+
+    showForgot.addEventListener("click", (event) => {
+      event.preventDefault();
+      showAuthScreen(forgotScreen);
+    });
+
+    forgotBackLogin.addEventListener("click", (event) => {
+      event.preventDefault();
+      openLogin();
+    });
+
+    openNmailFromCode.addEventListener("click", () => {
+      if (pendingReset) {
+        openNmail(pendingReset.user.email);
+      }
+    });
+
+    openNmailTop.addEventListener("click", () => {
+      openNmail((currentUser && currentUser.email) || makeEmail("guest"));
+    });
+
+    openNmailShortcut.addEventListener("click", () => {
+      openNmail((currentUser && currentUser.email) || makeEmail("guest"));
+    });
+
+    backToNegde.addEventListener("click", () => {
+      nmailApp.classList.remove("active");
+      if (currentUser) {
+        browserHome.classList.add("active");
+      } else {
+        openAuth(codeScreen);
+      }
+    });
+
+    [addressInput, homeSearchInput].forEach((input) => {
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          handleNegdeSearch(input);
+        }
+      });
+    });
+
+    newTabButton.addEventListener("click", openNewTab);
+
+    registerForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = cleanName(registerForm.elements.newName.value);
+      const mailName = cleanName(registerForm.elements.mailName.value);
+      const password = registerForm.elements.newPassword.value;
+      const repeatPassword = registerForm.elements.repeatPassword.value;
+      const email = makeEmail(mailName);
+      const userKey = name + "|" + email;
+      const users = getUsers();
+
+      if (!name) {
+        showMessage(registerMessage, "Ad yaz.", "error");
+        return;
+      }
+
+      if (!mailName) {
+        showMessage(registerMessage, "Email yaz.", "error");
+        return;
+      }
+
+      const accountExists = Object.values(users).some((user) => {
+        return user.name === name || user.email === email;
+      });
+
+      if (users[userKey] || accountExists) {
+        showMessage(registerMessage, "Bu hesab artiq var.", "error");
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage(registerMessage, "Password minimum 6 simvol olsun.", "error");
+        return;
+      }
+
+      if (password !== repeatPassword) {
+        showMessage(registerMessage, "Passwordlar eyni deyil.", "error");
+        return;
+      }
+
+      users[userKey] = { name, email, password };
+      saveUsers(users);
+      sendMail(email, "Welcome to Nmail", "Salam " + name + ", hesabiniz hazirdir.");
+      registerForm.reset();
+      openHome(users[userKey]);
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const mailName = cleanName(loginForm.elements.mailName.value);
+      const password = loginForm.elements.password.value;
+      const email = makeEmail(mailName);
+      if (!mailName || !password) {
+        showMessage(loginMessage, "Email ve password yaz.", "error");
+        return;
+      }
+
+      const users = getUsers();
+      let user = findUserForLogin(users, email, password);
+
+      if (!user) {
+        const name = email.split("@")[0];
+        const userKey = name + "|" + email;
+        user = { name, email, password };
+        users[userKey] = user;
+        saveUsers(users);
+        sendMail(email, "Welcome to Nmail", "Salam " + name + ", hesabiniz hazirdir.");
+      }
+
+      openHome(user);
+    });
+
+    forgotForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const email = makeEmail(forgotForm.elements.mailName.value);
+      const users = getUsers();
+      let account = findAccountByEmail(users, email);
+
+      if (!account) {
+        const name = email.split("@")[0];
+        const userKey = name + "|" + email;
+        users[userKey] = { name, email, password: "" };
+        saveUsers(users);
+        account = { key: userKey, user: users[userKey] };
+      }
+
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      pendingReset = {
+        key: account.key,
+        user: account.user,
+        code
+      };
+
+      sendMail(email, "Nmail password reset code", "Sifre deyismek ucun kodunuz: " + code);
+      forgotForm.reset();
+      showMessage(codeMessage, "Kod nmail inbox-a gonderildi.", "success");
+      showAuthScreen(codeScreen);
+    });
+
+    codeForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!pendingReset) {
+        showMessage(codeMessage, "Evvel kod gonder.", "error");
+        return;
+      }
+
+      const code = codeForm.elements.code.value.trim();
+
+      if (code !== pendingReset.code) {
+        showMessage(codeMessage, "Kod sehvdir.", "error");
+        return;
+      }
+
+      codeForm.reset();
+      showAuthScreen(resetScreen);
+    });
+
+    resetForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!pendingReset) {
+        showMessage(resetMessage, "Reset prosesi tapilmadi.", "error");
+        return;
+      }
+
+      const password = resetForm.elements.newPassword.value;
+      const repeatPassword = resetForm.elements.repeatPassword.value;
+
+      if (password.length < 6) {
+        showMessage(resetMessage, "Password minimum 6 simvol olsun.", "error");
+        return;
+      }
+
+      if (password !== repeatPassword) {
+        showMessage(resetMessage, "Passwordlar eyni deyil.", "error");
+        return;
+      }
+
+      const users = getUsers();
+      users[pendingReset.key].password = password;
+      saveUsers(users);
+      sendMail(pendingReset.user.email, "Nmail password changed", "Sifreniz ugurla deyisdirildi.");
+      pendingReset = null;
+      resetForm.reset();
+      showMessage(loginMessage, "Sifre deyisdi. Yeni sifre ile login et.", "success");
+      openLogin();
+    });
+  </script>
+</body>
+</html>
